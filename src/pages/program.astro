@@ -217,7 +217,7 @@ const schedule = [
   },
   { time: '15:30 onwards',
     activity: 'City tour', 
-    description: 'Afternoon city tour of one of four iconic symbols of Rio by Blumar Turismo. Minimum of 10 (R$ 350,00 each), maximum of 19 people (R$ 185,00 each). Price does not include the tickets. If you are interested, fill in the form below.',
+    description: 'Afternoon city tour of one of four iconic symbols of Rio by Blumar Turismo. Minimum of 10 (R$ 350,00 each), maximum of 19 people (R$ 185,00 each). Price does not include the tickets. If you are interested, fill in this form:',
     tourUrl: 'https://forms.cloud.microsoft/r/QGth5zFRwd',
     type: 'social' },
   { day: 'Friday, 04 December 2026' },
@@ -351,24 +351,18 @@ const schedule = [
                   <td class="time">{item.time}</td>
                   <td class="activity">{item.activity}</td>
                   <td class="main">
-                    {item.title ? (
-                      <span class="plain-title">{item.title}</span>
-                    ) : (
-                      <span>{item.description}
-                      {item.tourUrl && (
-                        <>
-                          {' — '}
+                    {item.title ? (<span class="plain-title">{item.title}</span>) : (
+                      <span>{item.description}</span>
+                       {item.tourUrl && (
                           <a
                             href={item.tourUrl}
                             target="_blank"
                             rel="noopener noreferrer"
+                            class="mt-3 inline-flex items-center gap-2 rounded-md bg-blue-700 px-4 py-2 font-bold text-white underline decoration-2 underline-offset-2 hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                           >
-                            Touristic package form
-                          </a>
-                        </>
+                            Sign up for the Rio city tour
+                            <span aria-hidden="true">↗</span>
                       )}
-                      </span>
-                    )}
                     {item.authors && <div class="authors">{item.authors}</div>}
                     {item.affiliation && <div class="affiliation">{item.affiliation}</div>}
                   </td>
