@@ -218,7 +218,7 @@ const schedule = [
   { time: '15:30 onwards',
     activity: 'City tour', 
     description: 'Afternoon city tour of one of four iconic symbols of Rio by Blumar Turismo. Minimum of 10 (R$ 350,00 each), maximum of 19 people (R$ 185,00 each). Price does not include the tickets. If you are interested, fill in the form below.'
-    <iframe width="640px" height="480px" src="https://forms.cloud.microsoft/r/QGth5zFRwd?embed=true" frameborder="0" marginwidth="0" marginheight="0" style="border: none; max-width:100%; max-height:100vh" allowfullscreen webkitallowfullscreen mozallowfullscreen msallowfullscreen> </iframe>,
+    tourUrl: 'https://forms.cloud.microsoft/r/QGth5zFRwd',
     type: 'social' },
   { day: 'Friday, 04 December 2026' },
   {
@@ -354,7 +354,20 @@ const schedule = [
                     {item.title ? (
                       <span class="plain-title">{item.title}</span>
                     ) : (
-                      <span>{item.description}</span>
+                      <span>{item.description}
+                      {item.tourUrl && (
+                        <>
+                          {' — '}
+                          <a
+                            href={item.tourUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            Touristic package form
+                          </a>
+                        </>
+                      )}
+                      </span>
                     )}
                     {item.authors && <div class="authors">{item.authors}</div>}
                     {item.affiliation && <div class="affiliation">{item.affiliation}</div>}
